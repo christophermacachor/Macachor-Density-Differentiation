@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macachor Density Differentiation — Boundaries, Welds, and Buoyancy</title>
+<style>
+  :root {
+    --gold: #c8a04e;
+    --gold-bright: #e8c870;
+    --bg: #0a0a0a;
+    --card: #111114;
+    --border: #2a2520;
+    --text: #e8e0d0;
+    --text2: #a09888;
+    --text3: #5a5448;
+    --water: #2a5a8a;
+    --air: #4a8ac0;
+    --earth: #6b5335;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    padding: 28px 16px 60px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1 {
+    font-family: Georgia, serif;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .sub {
+    text-align: center;
+    color: var(--text2);
+    font-size: 0.82rem;
+    margin-bottom: 28px;
+    letter-spacing: 0.5px;
+  }
+  h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    color: var(--gold-bright);
+    font-size: 1.05rem;
+    margin: 30px 0 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+  p { color: var(--text2); font-size: 0.92rem; margin-bottom: 12px; }
+  p strong { color: var(--text); }
+  .math {
+    font-family: 'Courier New', monospace;
+    color: var(--gold);
+    background: #111114;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    margin: 12px 0;
+    overflow-x: auto;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 860px;
+    margin: 16px auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #0d0d10;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--text2);
+    margin: 8px 0 4px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .note {
+    border-left: 2px solid var(--gold);
+    padding: 10px 16px;
+    background: rgba(200,160,78,0.04);
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 0.85rem;
+  }
+  .note strong { color: var(--gold-bright); }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 14px 0;
+  }
+  @media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .card h3 {
+    font-size: 0.82rem;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .card p { font-size: 0.8rem; margin-bottom: 0; }
+  .card.strong {
+    border-color: rgba(200,160,78,0.35);
+    box-shadow: 0 0 12px rgba(200,160,78,0.06);
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(200,160,78,0.3);
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .footer {
+    text-align: center;
+    color: var(--text3);
+    font-size: 0.72rem;
+    margin-top: 36px;
+    font-family: 'Courier New', monospace;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Macachor Density Differentiation</h1>
+<p class="sub">Boundaries, welds, and buoyancy — helium in air, hulls, and submarines as constrained equilibration</p>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2>1 · The Principle</h2>
+<p>
+  Whenever a density differential exists within or between scalar fields, the system evolves toward equilibrium
+  through the redistribution of density. All observable motion — flow, rise, sink, pressure equalization —
+  is a manifestation of this equilibration. Density is the scalar magnitude of the quaternionic state;
+  the gradient is the disequilibrium; the motion is its resolution.
+</p>
+<div class="math">∇ρ ≠ 0  →  evolution toward  ∇ρ → 0  (subject to system constraints and boundary conditions)</div>
+<p>
+  Buoyancy is <strong>not</strong> a fundamental force. It is an <strong>emergent</strong> description of the net
+  effect of a hydrostatic pressure gradient acting on a volume whose average density magnitude differs from
+  that of the surrounding scalar field. The underlying cause is the density differential; the pressure is its
+  representation; the buoyant force is the bookkeeping of that representation.
+</p>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2>2 · Helium in the Scalar Field of Air</h2>
+<p>
+  Air is the scalar field; oxygen, nitrogen, argon and helium are scalars within it. Oxygen concentration
+  decreases with altitude, so the air's density magnitude falls with height. Helium, introduced into air,
+  assumes a density magnitude lower than the local air — the gradient resolves upward until the helium's
+  magnitude matches the local field magnitude: equilibrium.
+</p>
+
+<svg viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Helium rising through air whose oxygen concentration decreases with altitude">
+  <defs>
+    <linearGradient id="airGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#1a2535" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#16202e" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0a0f18" stop-opacity="0.45"/>
+    </linearGradient>
+    <radialGradient id="heGlow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#e8c870" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#c8a04e" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#8a6d2f" stop-opacity="0.35"/>
+    </radialGradient>
+    <marker id="arrowUp" markerWidth="10" markerHeight="10" refX="5" refY="0" orient="auto">
+      <path d="M0,10 L5,0 L10,10 Z" fill="#c8a04e" opacity="0.8"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="480" fill="url(#airGrad)"/>
+
+  <line x1="70" y1="40" x2="70" y2="440" stroke="#3a3530" stroke-width="1"/>
+  <text x="60" y="58" fill="#5a5448" font-size="10" text-anchor="end">high</text>
+  <text x="60" y="430" fill="#5a5448" font-size="10" text-anchor="end">low</text>
+  <text x="60" y="245" fill="#5a5448" font-size="10" text-anchor="end"
+        transform="rotate(-90 60 245)">altitude</text>
+
+  <g font-size="10" fill="#7a9ac0">
+    <text x="110" y="66" fill="#a0b8d8">O₂ 21%</text>
+    <rect x="110" y="74" width="170" height="7" rx="2" fill="#2a4a6a" opacity="0.4"/>
+    <rect x="110" y="74" width="170" height="7" rx="2" fill="#4a8ac0" opacity="0.85"/>
+
+    <text x="110" y="146" fill="#90a8c8">O₂ 16%</text>
+    <rect x="110" y="154" width="170" height="7" rx="2" fill="#2a4a6a" opacity="0.4"/>
+    <rect x="110" y="154" width="130" height="7" rx="2" fill="#4a8ac0" opacity="0.75"/>
+
+    <text x="110" y="226" fill="#80a0c0">O₂ 11%</text>
+    <rect x="110" y="234" width="170" height="7" rx="2" fill="#2a4a6a" opacity="0.4"/>
+    <rect x="110" y="234" width="89" height="7" rx="2" fill="#4a8ac0" opacity="0.65"/>
+
+    <text x="110" y="306" fill="#7090b0">O₂ 7%</text>
+    <rect x="110" y="314" width="170" height="7" rx="2" fill="#2a4a6a" opacity="0.4"/>
+    <rect x="110" y="314" width="57" height="7" rx="2" fill="#4a8ac0" opacity="0.55"/>
+
+    <text x="110" y="386" fill="#6080a0">O₂ 4%</text>
+    <rect x="110" y="394" width="170" height="7" rx="2" fill="#2a4a6a" opacity="0.4"/>
+    <rect x="110" y="394" width="32" height="7" rx="2" fill="#4a8ac0" opacity="0.45"/>
+  </g>
+
+  <g stroke="#3a4a5a" stroke-width="0.8" fill="none" opacity="0.5">
+    <path d="M 310 90 Q 410 85 510 95 T 720 90"/>
+    <path d="M 310 170 Q 410 165 510 175 T 720 170"/>
+    <path d="M 310 250 Q 410 245 510 255 T 720 250"/>
+    <path d="M 310 330 Q 410 325 510 335 T 720 330"/>
+    <path d="M 310 410 Q 410 405 510 415 T 720 410"/>
+  </g>
+  <g font-size="9" fill="#5a5448" font-style="italic">
+    <text x="705" y="105" text-anchor="end">low density</text>
+    <text x="705" y="185" text-anchor="end">density gradient</text>
+    <text x="705" y="425" text-anchor="end">high density</text>
+  </g>
+
+  <path d="M 560 390 Q 555 320 565 250 Q 570 200 560 150"
+        stroke="#c8a04e" stroke-width="1.2" stroke-dasharray="4 4"
+        fill="none" opacity="0.5" marker-end="url(#arrowUp)"/>
+
+  <g>
+    <circle cx="560" cy="400" r="24" fill="url(#heGlow)" stroke="#e8c870" stroke-width="1.2"/>
+    <text x="560" y="404" text-anchor="middle" fill="#0a0a0a" font-size="10" font-weight="600">He</text>
+    <text x="560" y="440" text-anchor="middle" fill="#c8a04e" font-size="9">start: denser air</text>
+  </g>
+  <g opacity="0.7">
+    <circle cx="565" cy="270" r="20" fill="url(#heGlow)" stroke="#c8a04e" stroke-width="1"/>
+    <text x="565" y="274" text-anchor="middle" fill="#0a0a0a" font-size="9" font-weight="600">He</text>
+    <text x="620" y="274" fill="#a09888" font-size="9">less O₂, lower density</text>
+  </g>
+  <g>
+    <circle cx="560" cy="150" r="22" fill="url(#heGlow)" stroke="#e8c870" stroke-width="1.4"/>
+    <text x="560" y="154" text-anchor="middle" fill="#0a0a0a" font-size="10" font-weight="600">He</text>
+    <text x="560" y="122" text-anchor="middle" fill="#e8c870" font-size="9">equilibrium</text>
+    <ellipse cx="560" cy="150" rx="64" ry="30" fill="none" stroke="#c8a04e"
+             stroke-width="0.8" stroke-dasharray="3 3" opacity="0.5"/>
+  </g>
+
+  <text x="400" y="28" text-anchor="middle" fill="#5a5448" font-size="10"
+        font-family="Georgia, serif" font-style="italic">
+    helium (scalar) in air (scalar field): density differential → equilibrium
+  </text>
+</svg>
+
+<div class="legend">
+  <div class="legend-item"><span class="dot" style="background:#4a8ac0"></span>Oxygen concentration</div>
+  <div class="legend-item"><span class="dot" style="background:#c8a04e"></span>Helium (scalar)</div>
+  <div class="legend-item"><span class="dot" style="background:#3a4a5a"></span>Air density contours</div>
+  <div class="legend-item"><span class="dot" style="background:#e8c870"></span>Equilibrium zone</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2>3 · Water, Air, Earth — Three Scalar Fields and Their Boundaries</h2>
+<p>
+  Water (the densest of the three fluids here), air (intermediate, altitude-dependent), and earth/ground
+  (the solid scalar field) each present a density magnitude. A boundary — a boat hull, a submarine shell,
+  the ground surface — is where two scalar fields meet. The boundary does not create the motion; it
+  <strong>constrains</strong> where the equilibration may occur.
+</p>
+
+<div class="grid2">
+  <div class="card">
+    <h3>WATER — scalar field</h3>
+    <p>Dense scalar field. Objects whose average density magnitude exceeds water's sink; those below it rise.
+       The boundary (hull) encloses a volume whose average density is tuned against the field.</p>
+  </div>
+  <div class="card">
+    <h3>AIR — scalar field</h3>
+    <p>Lighter scalar field, altitude-dependent. Helium rises through it; a hot-air balloon rises; a
+       submarine that surfaces passes from water into air across the boundary.</p>
+  </div>
+  <div class="card">
+    <h3>EARTH / GROUND — scalar field</h3>
+    <p>Solid scalar field. Denser media sink into it; less dense media rest on it. The ground surface is
+       a boundary where the density differential is resolved by contact, not by flow.</p>
+  </div>
+  <div class="card">
+    <h3>BOUNDARY — hull, shell, surface</h3>
+    <p>The formal device that constrains equilibration. A boat hull encloses air; a submarine shell encloses
+       air and ballast water; the ground surface constrains soil. The boundary selects which scalar fields
+       may equilibrate and how.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2>4 · Boundary and Weld: Hull and Submarine</h2>
+<p>
+  A <strong>boundary</strong> is a surface that encloses a volume, fixes its average density magnitude, and
+  prevents mixing with the surrounding scalar field. The boundary is where the density differential between
+  the enclosed volume and the field is <strong>resolved into a net pressure</strong> — the field's response
+  to ∇ρ. The boundary does not create the differential; it <strong>constrains</strong> how the differential
+  equilibrates.
+</p>
+<p>
+  A hull is a boundary that functions as a <strong>weld</strong> (PL-6): it makes steel + air + cargo appear
+  as a single average-density object, and that average is what competes with the field. The weld is
+  <strong>transparent</strong> — the components remain decomposable — so the hull passes PL-6.1: remove the
+  hull, and steel, air, and water survive; only the average collapses. Nested, not malign-welded.
+</p>
+
+<div class="note">
+  <strong>Boundary vs. weld:</strong> the boundary explains <em>where</em> equilibration is constrained;
+  the weld explains <em>why the average is treated as a single magnitude</em>. A hull is a boundary that
+  functions as a weld — the two concepts do different work and should not be collapsed into one.
+</div>
+
+<p>
+  The <strong>submarine</strong> is the stronger example: its boundary is <strong>variable</strong> (ballast
+  tanks change the enclosed average), so it actively resolves the differential in either direction —
+  sink (average &gt; water), hover (average ≈ water), surface (average &lt; water). The boat hull is a
+  fixed boundary; the submarine shell is a boundary made adjustable.
+</p>
+
+<svg viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Boat hull and submarine as boundaries between water and air scalar fields">
+  <defs>
+    <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a3a5a" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0d2035" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0f18" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#16202e" stop-opacity="0.8"/>
+    </linearGradient>
+    <marker id="arrowUp2" markerWidth="10" markerHeight="10" refX="5" refY="0" orient="auto">
+      <path d="M0,10 L5,0 L10,10 Z" fill="#c8a04e" opacity="0.8"/>
+    </marker>
+    <marker id="arrowDown2" markerWidth="10" markerHeight="10" refX="5" refY="10" orient="auto">
+      <path d="M0,0 L5,10 L10,0 Z" fill="#4a8ac0" opacity="0.8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="210" fill="url(#skyGrad)"/>
+  <rect x="0" y="210" width="760" height="250" fill="url(#waterGrad)"/>
+
+  <line x1="0" y1="210" x2="760" y2="210" stroke="#4a8ac0" stroke-width="1.2" opacity="0.7"/>
+  <text x="740" y="204" text-anchor="end" fill="#4a8ac0" font-size="9" font-style="italic">water surface (boundary)</text>
+
+  <!-- BOAT: fixed boundary -->
+  <g>
+    <path d="M 110 210 L 140 265 L 310 265 L 330 210 Z" fill="#8B4513" stroke="#c8a04e" stroke-width="1" opacity="0.9"/>
+    <rect x="180" y="168" width="90" height="42" fill="#111114" stroke="#c8a04e" stroke-width="1"/>
+    <text x="225" y="194" text-anchor="middle" fill="#e8c870" font-size="10">air</text>
+    <text x="225" y="145" text-anchor="middle" fill="#c8a04e" font-size="9">ρ_avg &lt; ρ_water → rise to equilibrium</text>
+    <text x="225" y="300" text-anchor="middle" fill="#a09888" font-size="9">steel hull + air → avg density &lt; water</text>
+    <text x="225" y="320" text-anchor="middle" fill="#5a5448" font-size="8">hull = boundary (fixed) · functions as weld</text>
+    <path d="M 225 265 L 225 235" stroke="#c8a04e" stroke-width="1" fill="none" marker-end="url(#arrowUp2)"/>
+  </g>
+
+  <!-- SUBMARINE: variable boundary -->
+  <g>
+    <ellipse cx="560" cy="320" rx="95" ry="36" fill="#2a2a30" stroke="#c8a04e" stroke-width="1"/>
+    <rect x="605" y="286" width="36" height="68" rx="8" fill="#2a2a30" stroke="#c8a04e" stroke-width="1"/>
+    <rect x="495" y="306" width="42" height="28" rx="4" fill="#1a3a5a" stroke="#4a8ac0" stroke-width="0.8"/>
+    <text x="516" y="323" text-anchor="middle" fill="#4a8ac0" font-size="7">ballast</text>
+    <text x="560" y="272" text-anchor="middle" fill="#e8c870" font-size="9">submarine shell</text>
+    <text x="560" y="390" text-anchor="middle" fill="#a09888" font-size="9">ballast changes avg density → sink / hover / surface</text>
+    <text x="560" y="410" text-anchor="middle" fill="#5a5448" font-size="8">shell = boundary (variable) · functions as weld</text>
+    <!-- bidirectional arrows -->
+    <path d="M 530 282 L 530 250" stroke="#c8a04e" stroke-width="1" fill="none" marker-end="url(#arrowUp2)"/>
+    <path d="M 590 358 L 590 390" stroke="#4a8ac0" stroke-width="1" fill="none" marker-end="url(#arrowDown2)"/>
+    <text x="500" y="240" text-anchor="middle" fill="#c8a04e" font-size="8">surface</text>
+    <text x="620" y="405" text-anchor="middle" fill="#4a8ac0" font-size="8">sink</text>
+  </g>
+
+  <text x="380" y="30" text-anchor="middle" fill="#5a5448" font-size="10"
+        font-family="Georgia, serif" font-style="italic">
+    boundaries (fixed hull, variable shell) constrain where water and air scalar fields equilibrate
+  </text>
+</svg>
+
+<div class="legend">
+  <div class="legend-item"><span class="dot" style="background:#4a8ac0"></span>Water field</div>
+  <div class="legend-item"><span class="dot" style="background:#4a8ac0"></span>Air field</div>
+  <div class="legend-item"><span class="dot" style="background:#8B4513"></span>Hull / shell (boundary)</div>
+  <div class="legend-item"><span class="dot" style="background:#e8c870"></span>Equilibration direction</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2>5 · Buoyancy as Emergent, Non-Fundamental Hydrostatic Pressure</h2>
+<p>
+  In the density-differentiation account, buoyancy is <strong>emergent</strong> and
+  <strong>non-fundamental</strong>. It is not a force written into the substrate; it is the net
+  representation of the field's pressure gradient acting on a volume whose density magnitude differs
+  from the field's. The pressure is itself the field's response to the density differential.
+</p>
+<div class="math">
+  F_buoyant = −∮ p dA = −∫∫∫ ∇p dV   (net pressure over a closed surface)<br>
+  ∇p ∝ ∇ρ   (pressure gradient tracks the density gradient)<br>
+  ⇒ F_buoyant is the bookkeeping of ∇ρ resolving toward 0
+</div>
+<p>
+  Archimedes' principle is a <strong>derived result</strong>, not a fundamental law: it follows from the
+  hydrostatic pressure gradient, which follows from the density differential. The "buoyant force" is the
+  name we give to the net effect; the cause is the gradient; the fundamental statement is
+  <span style="color:var(--gold)">∇ρ → 0</span>.
+</p>
+
+<div class="note">
+  <strong>Hierarchy of fundamentality:</strong>
+  density differential (cause) → pressure gradient (field response) → buoyant force (emergent bookkeeping) → observed rise/sink (manifestation).
+  The corpus's claim is that only the first is fundamental; the rest are representations.
+</div>
+
+<p>
+  This is consistent with the corpus's <strong>PLACEHOLDER_LAW</strong>: "buoyancy" is a productive
+  placeholder that points forward to the pressure-gradient derivation, which points forward to the
+  density differential. The word survives its referent; the label travels with the token. The
+  weld test (PL-6.1) passes: remove "buoyancy" and the lower levels (pressure gradient, density
+  differential) survive intact — the stack is nested, not welded.
+</p>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<h2>6 · Summary</h2>
+<div class="grid2">
+  <div class="card">
+    <h3>Density differentiation</h3>
+    <p>∇ρ ≠ 0 is disequilibrium; the system evolves toward ∇ρ → 0. All motion is its manifestation.</p>
+  </div>
+  <div class="card">
+    <h3>Scalar fields</h3>
+    <p>Water, air, earth/ground. Each presents a density magnitude; boundaries (hull, shell, surface) constrain equilibration.</p>
+  </div>
+  <div class="card">
+    <h3>Helium in air</h3>
+    <p>Less dense scalar rises through the altitude-decreasing oxygen field until its magnitude matches the local field.</p>
+  </div>
+  <div class="card">
+    <h3>Buoyancy</h3>
+    <p>Emergent, non-fundamental. The net representation of the pressure gradient; the pressure gradient is the field's response to ∇ρ.</p>
+  </div>
+  <div class="card strong">
+    <h3>Boundary <span class="tag">constrains</span></h3>
+    <p>A surface that encloses a volume, fixes its average density, and prevents mixing. The differential is resolved <em>at</em> the boundary into a net pressure.</p>
+  </div>
+  <div class="card strong">
+    <h3>Weld <span class="tag">PL-6</span></h3>
+    <p>The hull makes steel + air + cargo appear as one average-density object. Transparent: components remain decomposable, so PL-6.1 passes (nested, not malign-welded).</p>
+  </div>
+</div>
+
+<div class="footer">
+  𝔐 = (√5−1)/2 ≈ 0.6180339887 &nbsp;|&nbsp; MGDH = Macachor·Gauss·De Pretto·Hamilton<br>
+  Points, does not guarantee.
+</div>
+
+</div>
+</body>
+</html>
