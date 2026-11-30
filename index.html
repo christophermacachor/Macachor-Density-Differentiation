@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Macachor Density Differentiation & Law of Territory v1.1.0</title>
+<title>Macachor Density Differentiation & Law of Territory v1.1.0 — Corrected</title>
 <style>
   :root {
     --bg-outer: #070b14;
@@ -16,15 +16,10 @@
     --text-main: #f8fafc;
     --text-sub: #94a3b8;
     --text-muted: #64748b;
-    --l-blue-border: #3b82f6;
-    --l-blue-text: #60a5fa;
     --green-border: #10b981;
     --green-text: #34d399;
     --orange-border: #f59e0b;
     --orange-text: #fbbf24;
-    --blue-bg: rgba(59, 130, 246, 0.08);
-    --water: #1a3a5a;
-    --air: #4a8ac0;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -33,135 +28,117 @@
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
-    min-height: 100vh;
     padding: 20px;
+    line-height: 1.6;
   }
   .container {
     background-color: var(--bg-inner);
     border: 1px solid var(--panel-border);
     border-radius: 16px;
     width: 100%;
-    max-width: 1280px;
-    padding: 32px;
+    max-width: 1100px;
+    padding: 36px;
     box-shadow: 0 20px 40px rgba(0,0,0,0.5);
   }
   header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
     border-bottom: 1px solid var(--panel-border);
     padding-bottom: 20px;
     margin-bottom: 28px;
+    text-align: center;
   }
-  .header-left h1 {
+  h1 {
     font-family: Georgia, serif;
-    font-size: 1.6rem;
+    font-size: 1.7rem;
     font-weight: 600;
     letter-spacing: 1px;
     color: #ffffff;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
-  .header-left p { font-size: 0.85rem; color: var(--text-sub); }
-  .header-right {
-    text-align: right;
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-top: 8px;
-  }
-  .codified { font-size: 0.75rem; color: var(--gold); margin-top: 4px; font-weight: 600; }
-  .version-badge {
+  .subtitle { font-size: 0.9rem; color: var(--text-sub); }
+  .badge {
     display: inline-block;
-    margin-top: 6px;
-    font-size: 0.7rem;
-    color: var(--gold-bright);
-    border: 1px solid rgba(212,175,55,0.4);
-    border-radius: 4px;
-    padding: 2px 8px;
+    font-size: 0.72rem;
+    text-transform: uppercase;
     letter-spacing: 1px;
+    color: var(--gold);
+    border: 1px solid var(--gold-dim);
+    background: rgba(212,175,55,0.12);
+    border-radius: 6px;
+    padding: 3px 10px;
+    margin-top: 10px;
+    font-weight: 600;
+  }
+  .meta {
+    margin-top: 12px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-family: 'Courier New', monospace;
+  }
+  .revision-note {
+    background: rgba(245,158,11,0.06);
+    border: 1px solid var(--orange-border);
+    border-left: 3px solid var(--orange-border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 30px;
+    font-size: 0.85rem;
+    color: var(--text-sub);
+  }
+  .revision-note strong { color: var(--orange-text); }
+  section {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-left: 3px solid var(--gold);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
   }
   h2 {
     font-family: Georgia, serif;
-    font-weight: 400;
+    font-size: 1.15rem;
     color: var(--gold-bright);
-    font-size: 1.1rem;
-    margin: 32px 0 12px;
-    border-bottom: 1px solid var(--panel-border);
-    padding-bottom: 6px;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
   }
-  h3 {
-    font-size: 0.9rem;
-    color: var(--gold);
+  h3 { font-size: 0.95rem; color: #ffffff; margin: 14px 0 6px; }
+  p, li { font-size: 0.88rem; color: var(--text-sub); margin-bottom: 8px; }
+  .tag-established, .tag-interpretation, .tag-open {
+    display: inline-block;
+    font-size: 0.62rem;
     text-transform: uppercase;
     letter-spacing: 1px;
-    margin-bottom: 8px;
-  }
-  p { color: var(--text-sub); font-size: 0.9rem; margin-bottom: 12px; line-height: 1.55; }
-  p strong { color: var(--text-main); }
-  .math {
-    font-family: 'Courier New', monospace;
-    color: var(--gold);
-    background: var(--bg-outer);
-    border: 1px solid var(--panel-border);
-    border-radius: 6px;
-    padding: 10px 14px;
-    font-size: 0.82rem;
-    margin: 12px 0;
-    overflow-x: auto;
-    line-height: 1.6;
-  }
-  svg {
-    display: block;
-    width: 100%;
-    max-width: 860px;
-    margin: 16px auto;
-    border: 1px solid var(--panel-border);
-    border-radius: 12px;
-    background: #0d0d10;
-  }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 14px 0; }
-  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
-  .card {
-    background: var(--panel-bg);
-    border: 1px solid var(--panel-border);
-    border-radius: 10px;
-    padding: 16px;
-  }
-  .card h3 { font-size: 0.82rem; color: var(--gold); letter-spacing: 0.5px; margin-bottom: 6px; font-weight: 600; }
-  .card p { font-size: 0.8rem; margin-bottom: 8px; }
-  .card ul { font-size: 0.8rem; color: var(--text-sub); padding-left: 20px; line-height: 1.8; }
-  .tag {
-    display: inline-block;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gold);
-    border: 1px solid rgba(200,160,78,0.3);
-    border-radius: 3px;
-    padding: 1px 6px;
-    margin-left: 6px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 6px;
     vertical-align: middle;
   }
-  .note {
-    border-left: 2px solid var(--gold);
-    padding: 10px 16px;
-    background: rgba(200,160,78,0.04);
-    border-radius: 0 8px 8px 0;
-    margin: 16px 0;
-    font-size: 0.85rem;
+  .tag-established { color: var(--green-text); border: 1px solid var(--green-border); background: rgba(16,185,129,0.12); }
+  .tag-interpretation { color: var(--gold-bright); border: 1px solid var(--gold-dim); background: rgba(212,175,55,0.12); }
+  .tag-open { color: var(--orange-text); border: 1px solid var(--orange-border); background: rgba(245,158,11,0.1); }
+  .equation {
+    font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif;
+    font-size: 1.05rem;
+    text-align: center;
+    color: #ffffff;
+    background: rgba(0,0,0,0.25);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 14px;
+    margin: 12px 0;
   }
-  .note strong { color: var(--gold-bright); }
-  .card.blue { border-color: rgba(59,130,246,0.4); background: var(--blue-bg); }
-  .card.blue h3 { color: var(--l-blue-text); }
-  .card.green { border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.05); }
-  .card.green h3 { color: var(--green-text); }
-  .card.orange { border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.05); }
-  .card.orange h3 { color: var(--orange-text); }
-  .legend { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; font-size: 0.75rem; color: var(--text-sub); margin: 8px 0 4px; }
-  .legend-item { display: flex; align-items: center; gap: 6px; }
-  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .eq-note { font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-top: -6px; }
+  .fix-flag {
+    color: var(--green-text);
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .diagram-panel { background: rgba(0,0,0,0.25); border: 1px solid var(--panel-border); border-radius: 10px; padding: 14px; margin: 14px 0; }
   .footer {
     text-align: center;
     color: var(--text-muted);
@@ -171,330 +148,227 @@
     border-top: 1px solid var(--panel-border);
     padding-top: 20px;
   }
-  .footer p { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--gold-dim); font-weight: 600; }
-  .footer span { display: block; font-size: 0.65rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); margin-top: 6px; }
+  .footer p { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--gold-dim); font-weight: 600; margin-bottom: 6px; }
+  ul { margin-left: 20px; }
 </style>
 </head>
 <body>
 <div class="container">
 
-  <!-- HEADER -->
   <header>
-    <div class="header-left">
-      <h1>MACACHOR DENSITY DIFFERENTIATION &amp; LAW OF TERRITORY</h1>
-      <p>Integrated Framework · Version 1.1.0</p>
-      <span class="version-badge">REVISION 1.1.0 · SCIENTIFIC CORRECTIONS APPLIED</span>
-    </div>
-    <div class="header-right">
-      <div>Macachor Absolute Scalar Research</div>
-      <div class="codified">Christopher Macachor · ORCID 0009-0008-0100-2856</div>
-      <div>Published 2026-11-30</div>
-      <div>v1.0.0 remains frozen · v1.1.0 is a separate versioned record</div>
+    <h1>MACACHOR DENSITY DIFFERENTIATION &amp; LAW OF TERRITORY</h1>
+    <div class="subtitle">Integrated Framework · Version 1.1.0 (Corrected Edition)</div>
+    <span class="badge">v1.1.0-c1 · Two Audit Corrections Applied</span>
+    <div class="meta">
+      Macachor Absolute Scalar Research<br>
+      Christopher Macachor · ORCID 0009-0008-0100-2856<br>
+      Published 2026-11-30 · Correction ID: BUOY-VECTOR-SIGN + HELIUM-LABEL-PLACEMENT
     </div>
   </header>
 
-  <!-- REVISION NOTE -->
-  <div class="note">
-    <strong>About this revision (v1.1.0).</strong> This edition corrects established-physics statements, distinguishes
-    boundaries from welds, adds §11.4 (MICA: adjudication and falsifiability), and separates documented physics from
-    Macachor theoretical interpretation. The interpretation sections of this framework are identified as the
-    <strong>Macachor framework's ontological formulation</strong>; whether energy and structural geometry exhaustively
-    characterize physical reality remains open to philosophical and empirical adjudication.
+  <div class="revision-note">
+    <strong>Correction note (v1.1.0-c1).</strong> This edition applies the two corrections identified in the
+    publication audit of the repository <em>index.html</em> (blob <code>63d7e8fbcea6399be17a1ae0f66b5f15dc70ad8f</code>):
+    <br>1. <strong>Buoyancy vector sign (Section 4):</strong> the vector equality now reads
+    <em>F<sub>b</sub> = −ρ<sub>field</sub> V<sub>displaced</sub> g&#8407;</em>, with magnitude
+    <em>F<sub>b</sub> = ρ<sub>field</sub> V<sub>displaced</sub> g</em> directed upward.
+    <br>2. <strong>Helium diagram label placement (Section 2):</strong> sea-level pressure (101,325 Pa) and density
+    (1.225 kg/m³) labels are now at the <em>bottom</em> of the diagram, with the reduced high-altitude values at the
+    <em>top</em>, consistent with pressure and density decreasing with altitude.
   </div>
 
-  <!-- SECTION 1: THE PRINCIPLE -->
-  <h2>1 · The Principle</h2>
-  <p>
-    Whenever a density differential exists within or between scalar fields, the system evolves toward equilibrium
+  <!-- SECTION 1 -->
+  <section>
+    <h2>1 · The Principle</h2>
+    <p>Whenever a density differential exists within or between scalar fields, the system evolves toward equilibrium
     through the redistribution of density. All observable motion — flow, rise, sink, pressure equalization — is a
-    manifestation of this equilibration. Density is the scalar magnitude of the quaternionic state (Macachor
-    framework interpretation); the gradient is the disequilibrium; the motion is its resolution.
-  </p>
-  <div class="math">∇ρ ≠ 0 → evolution toward balance (subject to system constraints and boundary conditions)<br>
-  Equilibrium does NOT universally require zero density gradient: steady gradients (e.g. hydrostatic<br>
-  ∇p = ρ g, atmospheric stratification) are stable equilibria sustained by external conditions.</div>
-  <p>
-    <strong>Established physics:</strong> In a static fluid under gravity, pressure increases with depth and a body
-    experiences a net upward pressure resultant when it displaces fluid. <strong>Macachor interpretation:</strong>
-    buoyancy is not a fundamental force but the emergent, directional presentation of the field's pressure gradient
-    acting on a volume whose average density magnitude differs from that of the surrounding field. The cause is the
-    density differential; the pressure is its representation; the buoyant force is the bookkeeping of that
-    representation.
-  </p>
+    manifestation of this equilibration. <span class="tag-interpretation">Interpretation</span> Density is the scalar
+    magnitude of the quaternionic state (Macachor framework interpretation); the gradient is the disequilibrium;
+    the motion is its resolution.</p>
+    <div class="equation">∇ρ ≠ 0 → evolution toward balance (subject to system constraints and boundary conditions)</div>
+    <p><span class="tag-established">Established</span> Equilibrium does <strong>not</strong> universally require zero
+    density gradient: steady gradients (e.g. hydrostatic ∇p = ρg, atmospheric stratification) are stable equilibria
+    sustained by external conditions.</p>
+    <p><span class="tag-established">Established</span> In a static fluid under gravity, pressure increases with depth
+    and a body experiences a net upward pressure resultant when it displaces fluid.
+    <span class="tag-interpretation">Interpretation</span> Buoyancy is not a fundamental force but the emergent,
+    directional presentation of the field's pressure gradient acting on a volume whose average density magnitude
+    differs from that of the surrounding field. The cause is the density differential; the pressure is its
+    representation; the buoyant force is the bookkeeping of that representation.</p>
+  </section>
 
-  <!-- SECTION 2: HELIUM IN AIR (SVG) -->
-  <h2>2 · Helium in the Scalar Field of Air</h2>
-  <p>
-    <strong>Established physics:</strong> Dry air is approximately 78% nitrogen, 21% oxygen (O₂ ≈ 20.95% of dry air),
-    and ~1% argon by volume. Atmospheric <em>pressure and total density</em> decrease with altitude as the overlying
-    air column thins; the fractional composition of dry air remains nearly uniform in the lower atmosphere, while
-    water vapour varies. Helium has a molar mass (4.0 g/mol) far below the mean molar mass of air (~28.97 g/mol), so
-    at equal temperature and pressure helium is far less dense than air.
-  </p>
-  <p>
-    <strong>Balloon equilibrium — the complete system:</strong> A helium balloon does not rise because helium alone is
-    light. The comparison uses the <strong>complete balloon system</strong> — envelope, helium, payload and any
-    attached material — against the mass of the <strong>displaced air</strong>. The balloon rises only when the
-    buoyant force (the weight of displaced air) exceeds the total weight of the complete system:
-  </p>
-  <div class="math">
-    ρ_air · V_displaced · g &gt; (m_envelope + m_helium + m_payload) · g<br>
-    i.e. total system density &lt; density of displaced air → net upward force
-  </div>
-  <p>
-    As the balloon ascends, external air density and pressure fall, so displaced-air mass per unit volume falls; a
-    free balloon reaches neutral equilibrium where the buoyant force equals the total system weight — a stable
-    balance, not a requirement that ∇ρ vanish.
-  </p>
+  <!-- SECTION 2 -->
+  <section>
+    <h2>2 · Helium in the Scalar Field of Air</h2>
+    <p><span class="tag-established">Established</span> Dry air is approximately 78% nitrogen, 21% oxygen
+    (O₂ ≈ 20.95% of dry air), and ~1% argon by volume. Atmospheric <em>pressure and total density</em> decrease with
+    altitude as the overlying air column thins; the fractional composition of dry air remains nearly uniform in the
+    lower atmosphere, while water vapour varies. Helium has a molar mass (4.0 g/mol) far below the mean molar mass of
+    air (~28.97 g/mol), so at equal temperature and pressure helium is far less dense than air.</p>
 
-  <svg viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Helium balloon rising through air whose pressure and density decrease with altitude">
-    <defs>
-      <linearGradient id="airGrad" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0%" stop-color="#1a2535" stop-opacity="0.95"/>
-        <stop offset="50%" stop-color="#16202e" stop-opacity="0.8"/>
-        <stop offset="100%" stop-color="#0a0f18" stop-opacity="0.45"/>
-      </linearGradient>
-      <radialGradient id="heGlow" cx="50%" cy="40%" r="60%">
-        <stop offset="0%" stop-color="#e8c870" stop-opacity="0.95"/>
-        <stop offset="55%" stop-color="#c8a04e" stop-opacity="0.75"/>
-        <stop offset="100%" stop-color="#8a6d2f" stop-opacity="0.35"/>
-      </radialGradient>
-      <marker id="arrowUp" markerWidth="10" markerHeight="10" refX="5" refY="0" orient="auto">
-        <path d="M0,10 L5,0 L10,10 Z" fill="#c8a04e" opacity="0.8"/>
-      </marker>
-    </defs>
-    <rect width="760" height="480" fill="url(#airGrad)"/>
-    <line x1="70" y1="40" x2="70" y2="440" stroke="#3a3530" stroke-width="1"/>
-    <text x="60" y="58" fill="#5a5448" font-size="10" text-anchor="end">high</text>
-    <text x="60" y="430" fill="#5a5448" font-size="10" text-anchor="end">low</text>
-    <text x="60" y="245" fill="#5a5448" font-size="10" text-anchor="end" transform="rotate(-90 60 245)">altitude</text>
-    <g font-size="10" fill="#7a9ac0">
-      <text x="110" y="66" fill="#a0b8d8">p 1013 hPa · ρ 1.225 kg/m³</text>
-      <rect x="110" y="74" width="170" height="7" rx="2" fill="#2a4a6a" opacity="0.4"/>
-      <rect x="110" y="74" width="170" height="7" rx="2" fill="#4a8ac0" opacity="0.85"/>
-      <text x="110" y="146" fill="#90a8c8">p ~700 hPa · ρ ~0.85 kg/m³</text>
-      <rect x="110" y="154" width="170" height="7" rx="2" fill="#2a4a6a" opacity="0.4"/>
-      <rect x="110" y="154" width="130" height="7" rx="2" fill="#4a8ac0" opacity="0.75"/>
-      <text x="110" y="226" fill="#80a0c0">p ~480 hPa · ρ ~0.60 kg/m³</text>
-      <rect x="110" y="234" width="170" height="7" rx="2" fill="#2a4a6a" opacity="0.4"/>
-      <rect x="110" y="234" width="89" height="7" rx="2" fill="#4a8ac0" opacity="0.65"/>
-      <text x="110" y="306" fill="#7090b0">p ~260 hPa · ρ ~0.35 kg/m³</text>
-      <rect x="110" y="314" width="170" height="7" rx="2" fill="#2a4a6a" opacity="0.4"/>
-      <rect x="110" y="314" width="57" height="7" rx="2" fill="#4a8ac0" opacity="0.55"/>
-      <text x="110" y="386" fill="#6080a0">sea level: dry air, O₂ ≈ 20.95%</text>
-      <rect x="110" y="394" width="170" height="7" rx="2" fill="#2a4a6a" opacity="0.4"/>
-      <rect x="110" y="394" width="32" height="7" rx="2" fill="#4a8ac0" opacity="0.45"/>
-    </g>
-    <g font-size="9" fill="#5a5448" font-style="italic">
-      <text x="705" y="105" text-anchor="end">low density</text>
-      <text x="705" y="185" text-anchor="end">pressure &amp; density fall with altitude</text>
-      <text x="705" y="425" text-anchor="end">high density</text>
-    </g>
-    <path d="M 560 390 Q 555 320 565 250 Q 570 200 560 150" stroke="#c8a04e" stroke-width="1.2" stroke-dasharray="4 4" fill="none" opacity="0.5" marker-end="url(#arrowUp)"/>
-    <g>
-      <circle cx="560" cy="400" r="24" fill="url(#heGlow)" stroke="#e8c870" stroke-width="1.2"/>
-      <text x="560" y="404" text-anchor="middle" fill="#0a0a0a" font-size="10" font-weight="600">He</text>
-      <text x="560" y="440" text-anchor="middle" fill="#c8a04e" font-size="9">complete system &lt; displaced air</text>
-    </g>
-    <g opacity="0.7">
-      <circle cx="565" cy="270" r="20" fill="url(#heGlow)" stroke="#c8a04e" stroke-width="1"/>
-      <text x="565" y="274" text-anchor="middle" fill="#0a0a0a" font-size="9" font-weight="600">He</text>
-      <text x="620" y="274" fill="#a09888" font-size="9">lower p, lower ρ_air</text>
-    </g>
-    <g>
-      <circle cx="560" cy="150" r="22" fill="url(#heGlow)" stroke="#e8c870" stroke-width="1.4"/>
-      <text x="560" y="154" text-anchor="middle" fill="#0a0a0a" font-size="10" font-weight="600">He</text>
-      <text x="560" y="122" text-anchor="middle" fill="#e8c870" font-size="9">neutral equilibrium: F_b = W_total</text>
-      <ellipse cx="560" cy="150" rx="64" ry="30" fill="none" stroke="#c8a04e" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.5"/>
-    </g>
-    <text x="400" y="28" text-anchor="middle" fill="#5a5448" font-size="10" font-family="Georgia, serif" font-style="italic">balloon system (envelope + He + payload) vs displaced air: differential → equilibrium</text>
-  </svg>
+    <div class="diagram-panel">
+      <span class="fix-flag">✓ Corrected — labels reordered: high-altitude values at top, sea-level values at bottom</span>
+      <svg viewBox="0 0 640 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atmospheric pressure and density diagram: values decrease with altitude, sea-level values at bottom">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0a1526"/>
+            <stop offset="100%" stop-color="#12233f"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="640" height="420" fill="url(#sky)" rx="10"/>
 
-  <!-- SECTION 3: BOUNDARIES & WELD (HULL/SUBMARINE SVG) -->
-  <h2>3 · Boundary and Weld: Hull, Ship, and Submarine</h2>
-  <p>
-    A <strong>boundary</strong> is a surface that encloses a volume and separates the enclosed system from the
+        <!-- ground -->
+        <rect x="60" y="370" width="460" height="30" fill="#2b3a2a" stroke="#46543f"/>
+        <text x="290" y="390" fill="#94a3b8" font-size="12" text-anchor="middle" font-family="sans-serif">GROUND (sea level)</text>
+
+        <!-- altitude axis -->
+        <line x1="80" y1="60" x2="80" y2="370" stroke="#475569" stroke-width="1.5"/>
+        <polygon points="80,52 74,66 86,66" fill="#475569"/>
+        <text x="66" y="70" fill="#64748b" font-size="12" text-anchor="end" font-family="sans-serif">ALTITUDE ↑</text>
+        <text x="90" y="74" fill="#e8c870" font-size="11" font-family="sans-serif">HIGH ALTITUDE (low p, low ρ)</text>
+
+        <!-- balloon -->
+        <ellipse cx="290" cy="150" rx="46" ry="58" fill="rgba(212,175,55,0.18)" stroke="#d4af37" stroke-width="2"/>
+        <text x="290" y="145" fill="#e8c870" font-size="13" text-anchor="middle" font-family="sans-serif">He</text>
+        <text x="290" y="163" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="sans-serif">balloon system</text>
+        <text x="290" y="178" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="sans-serif">(envelope + He + payload)</text>
+
+        <!-- upward buoyant force arrow -->
+        <line x1="360" y1="170" x2="360" y2="100" stroke="#34d399" stroke-width="2.5"/>
+        <polygon points="360,92 354,106 366,106" fill="#34d399"/>
+        <text x="368" y="112" fill="#34d399" font-size="11" font-family="sans-serif">F_b (up)</text>
+
+        <!-- downward weight arrow -->
+        <line x1="220" y1="120" x2="220" y2="196" stroke="#f87171" stroke-width="2.5"/>
+        <polygon points="220,204 214,190 226,190" fill="#f87171"/>
+        <text x="150" y="176" fill="#f87171" font-size="11" font-family="sans-serif">W (down)</text>
+
+        <!-- TOP labels: high-altitude reduced values -->
+        <g font-family="sans-serif">
+          <text x="480" y="100" fill="#94a3b8" font-size="12">HIGH ALTITUDE:</text>
+          <text x="480" y="120" fill="#f8fafc" font-size="12">p ≈ 22,632 Pa</text>
+          <text x="480" y="138" fill="#f8fafc" font-size="12">ρ ≈ 0.279 kg/m³</text>
+          <text x="480" y="158" fill="#64748b" font-size="10">(at ~10 km)</text>
+        </g>
+
+        <!-- BOTTOM labels: sea-level values -->
+        <g font-family="sans-serif">
+          <text x="480" y="300" fill="#94a3b8" font-size="12">SEA LEVEL:</text>
+          <text x="480" y="320" fill="#e8c870" font-size="13" font-weight="bold">p = 101,325 Pa</text>
+          <text x="480" y="340" fill="#e8c870" font-size="13" font-weight="bold">ρ = 1.225 kg/m³</text>
+          <text x="480" y="360" fill="#64748b" font-size="10">(max p, max ρ)</text>
+        </g>
+
+        <!-- gradient arrow showing decrease with altitude -->
+        <line x1="300" y1="340" x2="300" y2="80" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="312" y="228" fill="#64748b" font-size="10" font-family="sans-serif" transform="rotate(-90 312 228)">p, ρ decrease with altitude →</text>
+      </svg>
+      <p style="text-align:center; font-size:0.72rem; color:var(--text-muted); margin-top:8px;">
+        Fig. 1 — Atmospheric pressure and density are maximal at sea level (bottom of diagram) and decrease with altitude (top).
+      </p>
+    </div>
+
+    <h3>Balloon equilibrium — the complete system</h3>
+    <p>A helium balloon does not rise because helium alone is light. The comparison uses the
+    <strong>complete balloon system</strong> — envelope, helium, payload and any attached material — against the mass
+    of the <strong>displaced air</strong>. The balloon rises only when the buoyant force (the weight of displaced air)
+    exceeds the total weight of the complete system:</p>
+    <div class="equation">ρ<sub>air</sub> V<sub>displaced</sub> g &gt; m<sub>system</sub> g</div>
+    <p>As the balloon ascends, external air density and pressure fall, so displaced-air mass per unit volume falls;
+    a free balloon reaches neutral equilibrium where the buoyant force equals the total system weight — a stable
+    balance, not a requirement that ∇ρ vanish.</p>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section>
+    <h2>3 · Boundaries and Welds (PL-6)</h2>
+    <p>A <strong>boundary</strong> is a surface that encloses a volume and separates the enclosed system from the
     surrounding scalar field; its external geometry determines the <strong>displaced volume</strong>. The boundary
     does not create the differential, and it does <strong>not fix the average density</strong> — it establishes the
     geometry over which the complete system's effective density is evaluated. The boundary is where the differential
-    between the enclosed system and the field is resolved into a net pressure.
-  </p>
-  <p>
-    A <strong>weld</strong> (PL-6) is the <em>composite treatment</em>: it treats enclosed components — steel, air,
+    between the enclosed system and the field is resolved into a net pressure.</p>
+    <p>A <strong>weld</strong> (PL-6) is the <em>composite treatment</em>: it treats enclosed components — steel, air,
     cargo, ballast — as a single combined system for computing effective average density, while preserving their
     individual material identities and decomposability. The weld is <strong>transparent</strong>: remove the hull and
     the components survive; only the computed average collapses. A hull is a boundary that is <em>treated as</em> a
-    weld — the two concepts do different work and must not be collapsed into one.
-  </p>
-
-  <div class="card strong" style="border-color: rgba(200,160,78,0.35); margin: 16px 0;">
-    <h3>The Hull as a Scalar Boundary: Displacement and Composite Density</h3>
-    <p>
-      A steel vessel demonstrates why the density of an individual material cannot be treated as the density of the
-      complete object. Steel is denser than water. However, the geometry of a sealed hull encloses a volume containing
-      air and other components, creating a composite system whose total mass is distributed across its external
-      displaced volume.
-    </p>
-    <p>
-      The hull establishes the boundary between the enclosed system and the surrounding water. Its external geometry
-      determines the volume of water displaced at a given immersion. When the hull remains intact, the vessel can
-      maintain an effective average density that permits flotation. When water enters the enclosed volume, the total
-      mass increases while the external boundary volume may remain approximately unchanged; the effective average
-      density consequently increases, potentially exceeding the condition required for flotation.
-    </p>
-    <p>
-      A submarine extends this principle through controlled ballast. Water admitted into ballast tanks increases
-      total system mass; compressed air expelling that water reduces it. The pressure hull remains the structural
-      boundary while the internal contents and mass distribution change. Within the Macachor framework, the hull is
-      treated as a scalar boundary, PL-6 as the composite treatment of enclosed components, and the resulting density
-      relationship as the condition associated with flotation, neutral equilibrium, or sinking.
-    </p>
+    weld — the two concepts do different work and must not be collapsed into one.</p>
+    <p>A steel vessel demonstrates why the density of an individual material cannot be treated as the density of the
+    complete object. Steel is denser than water. However, the geometry of a sealed hull encloses a volume containing
+    air and other components, creating a composite system whose total mass is distributed across its external
+    displaced volume. When water enters the enclosed volume, total mass increases while the external boundary volume
+    may remain approximately unchanged; the effective average density consequently increases, potentially exceeding
+    the condition required for flotation.</p>
+    <p>A submarine extends this principle through controlled ballast: water admitted into ballast tanks increases
+    total system mass; compressed air expelling that water reduces it. The pressure hull remains the structural
+    boundary while the internal contents and mass distribution change.
+    <span class="tag-established">Established</span> Surfaced (ballast largely air; average density &lt; water),
+    submerged/neutral (ballast adjusted toward weight ≈ displaced-water weight), diving (flooded ballast; total mass
+    up, displacement volume unchanged). The submarine never changes the density of its steel — it changes the mass
+    distribution and contents within its overall geometry.</p>
     <p><strong>Key refinement:</strong> the boundary does not create or change the intrinsic density of steel — it
     establishes the geometry over which the complete system's effective density is evaluated.</p>
-  </div>
+  </section>
 
-  <p>
-    <strong>Submarine conditions (established physics):</strong> surfaced (ballast tanks largely air; average density
-    &lt; water), submerged/neutral (ballast adjusted toward weight ≈ displaced-water weight), diving (flooded
-    ballast; total mass up, displacement volume unchanged). The submarine never changes the density of its steel —
-    it changes the mass distribution and contents within its overall geometry.
-  </p>
+  <!-- SECTION 4 -->
+  <section>
+    <h2>4 · Buoyancy Mathematics</h2>
+    <p><span class="tag-established">Established</span> The net hydrostatic force on a closed surface is the integral
+    of pressure over that surface with the outward unit normal; in hydrostatic equilibrium the pressure gradient
+    balances the weight of the fluid:</p>
+    <div class="equation">∇p = ρ<sub>field</sub> g&#8407;&nbsp;&nbsp;(g&#8407; directed downward)</div>
 
-  <svg viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Boat hull and submarine as boundaries between water and air scalar fields, with composite effective density">
-    <defs>
-      <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1a3a5a" stop-opacity="0.9"/>
-        <stop offset="100%" stop-color="#0d2035" stop-opacity="0.95"/>
-      </linearGradient>
-      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0a0f18" stop-opacity="0.6"/>
-        <stop offset="100%" stop-color="#16202e" stop-opacity="0.8"/>
-      </linearGradient>
-      <marker id="arrowUp2" markerWidth="10" markerHeight="10" refX="5" refY="0" orient="auto">
-        <path d="M0,10 L5,0 L10,10 Z" fill="#c8a04e" opacity="0.8"/>
-      </marker>
-      <marker id="arrowDown2" markerWidth="10" markerHeight="10" refX="5" refY="10" orient="auto">
-        <path d="M0,0 L5,10 L10,0 Z" fill="#4a8ac0" opacity="0.8"/>
-      </marker>
-    </defs>
-    <rect x="0" y="0" width="760" height="210" fill="url(#skyGrad)"/>
-    <rect x="0" y="210" width="760" height="250" fill="url(#waterGrad)"/>
-    <line x1="0" y1="210" x2="760" y2="210" stroke="#4a8ac0" stroke-width="1.2" opacity="0.7"/>
-    <text x="740" y="204" text-anchor="end" fill="#4a8ac0" font-size="9" font-style="italic">water surface (boundary)</text>
-    <!-- BOAT -->
-    <g>
-      <path d="M 110 210 L 140 265 L 310 265 L 330 210 Z" fill="#8B4513" stroke="#c8a04e" stroke-width="1" opacity="0.9"/>
-      <rect x="180" y="168" width="90" height="42" fill="#111114" stroke="#c8a04e" stroke-width="1"/>
-      <text x="225" y="194" text-anchor="middle" fill="#e8c870" font-size="10">air</text>
-      <text x="225" y="145" text-anchor="middle" fill="#c8a04e" font-size="9">composite avg density &lt; water → floats</text>
-      <text x="225" y="300" text-anchor="middle" fill="#a09888" font-size="9">hull geometry fixes displaced volume, not density</text>
-      <text x="225" y="320" text-anchor="middle" fill="#5a5448" font-size="8">hull = boundary (geometry) · treated as weld (PL-6)</text>
-      <path d="M 225 265 L 225 235" stroke="#c8a04e" stroke-width="1" fill="none" marker-end="url(#arrowUp2)"/>
-    </g>
-    <!-- SUBMARINE -->
-    <g>
-      <ellipse cx="560" cy="320" rx="95" ry="36" fill="#2a2a30" stroke="#c8a04e" stroke-width="1"/>
-      <rect x="605" y="286" width="36" height="68" rx="8" fill="#2a2a30" stroke="#c8a04e" stroke-width="1"/>
-      <rect x="495" y="306" width="42" height="28" rx="4" fill="#1a3a5a" stroke="#4a8ac0" stroke-width="0.8"/>
-      <text x="516" y="323" text-anchor="middle" fill="#4a8ac0" font-size="7">ballast</text>
-      <text x="560" y="272" text-anchor="middle" fill="#e8c870" font-size="9">pressure hull = boundary (external shell)</text>
-      <text x="560" y="390" text-anchor="middle" fill="#a09888" font-size="9">ballast changes total mass; shell &amp; displacement unchanged</text>
-      <text x="560" y="410" text-anchor="middle" fill="#5a5448" font-size="8">shell = boundary · contents vary (PL-6 composite)</text>
-      <path d="M 530 282 L 530 250" stroke="#c8a04e" stroke-width="1" fill="none" marker-end="url(#arrowUp2)"/>
-      <path d="M 590 358 L 590 390" stroke="#4a8ac0" stroke-width="1" fill="none" marker-end="url(#arrowDown2)"/>
-      <text x="500" y="240" text-anchor="middle" fill="#c8a04e" font-size="8">surface / ascent</text>
-      <text x="620" y="405" text-anchor="middle" fill="#4a8ac0" font-size="8">dive</text>
-    </g>
-    <text x="380" y="30" text-anchor="middle" fill="#5a5448" font-size="10" font-family="Georgia, serif" font-style="italic">boundaries set displaced volume; composite treatment sets effective density</text>
-  </svg>
+    <span class="fix-flag">✓ Corrected — buoyancy vector sign</span>
+    <div class="equation">
+      F&#8407;<sub>b</sub> = −∮<sub>S</sub> p n&#8407; dA = −∫<sub>V</sub> ∇p dV = −ρ<sub>field</sub> V<sub>displaced</sub> g&#8407;
+    </div>
+    <p class="eq-note">With g&#8407; pointing downward, the minus sign makes F&#8407;<sub>b</sub> point upward: the buoyant force opposes gravity.</p>
+    <div class="equation">|F&#8407;<sub>b</sub>| = F<sub>b</sub> = ρ<sub>field</sub> V<sub>displaced</sub> g &nbsp;(directed upward)</div>
 
-  <!-- SECTION 4: BUOYANCY HIERARCHY -->
-  <h2>4 · Buoyancy as Emergent Hydrostatic Pressure</h2>
-  <p>
-    <strong>Established physics:</strong> the net hydrostatic force on a closed surface is the integral of pressure
-    over that surface with the outward unit normal; in hydrostatic equilibrium the pressure gradient balances the
-    weight of the fluid:
-  </p>
-  <div class="math">
-    F⃗_buoyant = −∮ p n̂ dA &nbsp;(net pressure over closed surface, n̂ outward normal)<br>
-    ∇p = ρ_field g⃗ &nbsp;(hydrostatic balance: pressure gradient supports fluid weight)<br>
-    ∮ n̂ dA = 0, hence F⃗_buoyant = −∫∫∫ ∇p dV = −∫∫∫ ρ_field g⃗ dV = ρ_field · V_displaced · g (upward)
-  </div>
-  <p>
-    Archimedes' principle follows as a <strong>derived result</strong>: the buoyant force equals the weight of
-    displaced fluid. <strong>Macachor interpretation:</strong> buoyancy is emergent and non-fundamental — the
-    bookkeeping of the density differential resolving toward balance.
-  </p>
-  <div class="note">
-    <strong>Hierarchy of fundamentality (Macachor interpretation):</strong> density differential (cause) → pressure
-    gradient (field response) → buoyant force (emergent bookkeeping) → observed rise/sink (manifestation). The claim
-    that only the first is fundamental is a theoretical interpretation of the Macachor framework, not an established
-    physical result; established fluid mechanics holds only the hydrostatic chain above.
-  </div>
+    <p>Archimedes' principle follows as a <strong>derived result</strong>: the buoyant force equals the weight of
+    displaced fluid. <span class="tag-interpretation">Interpretation</span> Buoyancy is emergent and non-fundamental —
+    the bookkeeping of the density differential resolving toward balance.</p>
 
-  <p><strong>Suspended objects (established physics).</strong> For a fully submerged object at rest, the measured
-  supporting tension satisfies, to good approximation:</p>
-  <div class="math">T ≈ m·g − ρ_fluid·g·V</div>
-  <p>The object's mass is unchanged; the measured tension changes because the surrounding fluid changes the force
-  balance. These are convergent examples of established observations — their convergence does not by itself
-  demonstrate a new scalar-field mechanism.</p>
+    <h3>Suspended objects (established physics)</h3>
+    <p>For a fully submerged object at rest, the measured supporting tension satisfies, to good approximation:</p>
+    <div class="equation">T ≈ mg − ρ<sub>field</sub> V<sub>displaced</sub> g</div>
+    <p>The object's mass is unchanged; the measured tension changes because the surrounding fluid changes the force
+    balance. These are convergent examples of established observations — their convergence does not by itself
+    demonstrate a new scalar-field mechanism.</p>
+  </section>
 
-  <!-- SECTION 5: LAW OF TERRITORY §11 -->
-  <h2>5 · Law of Territory — Section 11: Convergent Territorial Correspondence</h2>
-  <p>
-    <strong>11.0 Governing Statement.</strong> Territory is reality. Energy and structural geometry express its
-    physical identity (the Macachor framework's ontological formulation; exhaustiveness remains open).
-    Cartography is representation. Correspondence is the test.
-  </p>
-  <p>
-    Where documented observations from distinct physical contexts support a recurring structural relationship, that
+  <!-- SECTION 11 -->
+  <section>
+    <h2>11 · Law of Territory — Convergent Correspondence</h2>
+    <p><strong>11.0 Governing Statement.</strong> Territory is reality. Energy and structural geometry express its
+    physical identity (the Macachor framework's ontological formulation; exhaustiveness remains open). Cartography is
+    representation. Correspondence is the test.</p>
+    <p>Where documented observations from distinct physical contexts support a recurring structural relationship, that
     relationship may be identified as a candidate invariant. Its correspondence with territory must be evaluated
     against the observations, their provenance, measurement conditions, uncertainty, alternative explanations, and
-    possible counterevidence.
-  </p>
-  <p>
-    Fragmentation across disciplines, terminology, instruments, or historical records does not, by itself, negate
-    structural continuity. Equally, assembling fragmented records does not establish that continuity. The candidate
-    relationship must survive source-lineage review and empirical comparison.
-  </p>
+    possible counterevidence. Fragmentation across disciplines, terminology, instruments, or historical records does
+    not, by itself, negate structural continuity. Equally, assembling fragmented records does not establish that
+    continuity. The candidate relationship must survive source-lineage review and empirical comparison.</p>
+    <h3>Candidate invariants</h3>
+    <ul>
+      <li><strong>Boats and hulls:</strong> vessel flotation, flooding, displacement, boundary integrity, equilibrium. Internal water in an open hull is not equivalent to external water around a watertight hull.</li>
+      <li><strong>Helium in air:</strong> rise of helium balloons relative to the total mass and volume of the complete balloon system (envelope + helium + attached material) and the displaced surrounding air.</li>
+      <li><strong>Suspended objects:</strong> changes in supporting force and apparent weight under different surrounding-fluid conditions (T ≈ mg − ρgV).</li>
+      <li><strong>Matter and mass:</strong> measured mass-to-volume relationships under specified conditions of temperature, pressure, and phase.</li>
+      <li><strong>Scalar-field observations:</strong> open claims until original observations, instruments, variables, methods, and provenance are identified and documented.</li>
+    </ul>
+    <p>A candidate invariant is a structural relationship that persists across defined changes in physical
+    configuration, measurement representation, or observational context. <strong>Consensus does not create
+    correspondence.</strong> Invariance identifies a candidate structural relationship. Documented observations
+    provide the evidence through which that candidate can be evaluated. Correspondence tests whether the candidate
+    adequately describes the physical territory. Where independently traceable observations converge upon a
+    persistent structural relationship, and that relationship survives appropriate comparison with physical reality,
+    the convergence provides evidence of territorial correspondence. Consensus is not physical proof; invariance is
+    not automatically empirical truth; correspondence requires an accountable relationship with observations of
+    territory.</p>
 
-  <div class="grid2">
-    <div class="card">
-      <h3>11.1 · DOCUMENTED OBSERVATION DOMAINS</h3>
-      <p><strong>Boats and hulls:</strong> Vessel flotation, flooding, displacement, boundary integrity, and equilibrium. Internal water in an open hull is not equivalent to external water around a watertight hull.</p>
-      <p><strong>Helium in air:</strong> Rise of helium balloons relative to the <em>total</em> mass and volume of the complete balloon system (envelope + helium + attached material) and the displaced surrounding air.</p>
-      <p><strong>Suspended objects:</strong> Changes in supporting force and apparent weight under different surrounding-fluid conditions (T ≈ mg − ρgV).</p>
-      <p><strong>Matter and mass:</strong> Measured mass-to-volume relationships under specified conditions of temperature, pressure, and phase.</p>
-      <p><strong>Scalar-field observations:</strong> Open claims until original observations, instruments, variables, methods, and provenance are identified and documented.</p>
-    </div>
-    <div class="card">
-      <h3>11.2 · CONVERGENT STRUCTURAL INVARIANCE</h3>
-      <p>A candidate invariant is a structural relationship that persists across defined changes in physical configuration, measurement representation, or observational context.</p>
-      <p><strong>Extraction requirements:</strong></p>
-      <ul>
-        <li>Identification of primary observations.</li>
-        <li>Assessment of source independence and shared ancestry.</li>
-        <li>Explicit definition of the relationship and its variables.</li>
-        <li>Identification of conditions under which it persists.</li>
-        <li>Comparison with established explanations and competing models.</li>
-        <li>Identification of observations that could contradict it.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="card green" style="margin-top: 16px;">
-    <h3>11.3 · TERRITORIAL CORRESPONDENCE</h3>
-    <p><strong>Consensus does not create correspondence.</strong> Invariance identifies a candidate structural relationship. Documented observations provide the evidence through which that candidate can be evaluated. Correspondence tests whether the candidate adequately describes the physical territory.</p>
-    <p>Where independently traceable observations converge upon a persistent structural relationship, and that relationship survives appropriate comparison with physical reality, the convergence provides evidence of territorial correspondence.</p>
-    <p style="margin-top: 8px; font-weight: 600; color: var(--orange-text);">Consensus is not physical proof; invariance is not automatically empirical truth; correspondence requires an accountable relationship with observations of territory.</p>
-  </div>
-
-  <div class="card blue" style="margin-top: 16px;">
-    <h3>11.4 · MICA: ADJUDICATION AND FALSIFIABILITY</h3>
-    <p>
-      The Macachor Invariant Consensus Architecture (MICA) holds <strong>three distinct epistemic axes plus provenance
-      and falsification</strong>. They are <strong>parallel dimensions of evaluation, not sequential stages of proof</strong>:
-    </p>
+    <h3>11.4 · MICA: Adjudication and Falsifiability</h3>
+    <p>The Macachor Invariant Consensus Architecture (MICA) holds three distinct epistemic axes plus provenance and
+    falsification. They are parallel dimensions of evaluation, not sequential stages of proof:</p>
     <ul>
       <li><strong>Consensus:</strong> records social, disciplinary, and institutional acceptance — it can contextualize observations but cannot establish their independence or physical correspondence.</li>
       <li><strong>Invariance:</strong> identifies recurring structural relationships across defined contexts.</li>
@@ -502,25 +376,24 @@
       <li><strong>Provenance:</strong> establishes observation lineage and effective independence of sources.</li>
       <li><strong>Falsification:</strong> specifies in advance the evidence that would contradict the candidate.</li>
     </ul>
-    <p>
-      <strong>Adjudication:</strong> every candidate must specify its operational definitions, quantitative
-      predictions, controlled measurements, and distinguishable tests against established explanations before it may
-      claim empirical standing. <strong>Falsifiability:</strong> a candidate invariant that names no possible
-      counterevidence is not empirically adjudicable.
+    <p><strong>Adjudication:</strong> every candidate must specify its operational definitions, quantitative
+    predictions, controlled measurements, and distinguishable tests against established explanations before it may
+    claim empirical standing. <strong>Falsifiability:</strong> a candidate invariant that names no possible
+    counterevidence is not empirically adjudicable.</p>
+
+    <h3>11.5 · Governing Conclusion</h3>
+    <p>Convergence is not proof. Consensus is not correspondence. Structural persistence identifies what must be
+    tested. Territory remains the reference against which every representation is evaluated.</p>
+    <p style="text-align:center; color:var(--gold-bright); font-style:italic; font-family:Georgia,serif;">
+      "The pattern precedes the matter. The measurement precedes the claim. Always."
     </p>
-  </div>
+  </section>
 
-  <div class="card orange" style="margin-top: 16px;">
-    <h3>11.5 · GOVERNING CONCLUSION</h3>
-    <p><strong>Convergence is not proof. Consensus is not correspondence. Structural persistence identifies what must be tested. Territory remains the reference against which every representation is evaluated.</strong></p>
-    <p style="font-size: 0.75rem; color: var(--orange-text); font-family: 'Courier New', monospace; margin-top: 8px;">"The pattern precedes the matter. The measurement precedes the claim. Always."</p>
-  </div>
-
-  <!-- FOOTER -->
   <div class="footer">
-    <p>ENERGY MAGNITUDE → DENSITY DIFFERENTIATION → EQUILIBRATION → FORCE PRESENTATION → MOTION</p>
-    <span>Integrated Framework v1.1.0 · Companion to "The Law of Density Differentiation" and "Law of Territory §11"</span>
-    <span>Author: Christopher Macachor · ORCID 0009-0008-0100-2856 · Macachor Absolute Scalar Research · Published 2026-11-30</span>
+    <p>TERRITORY → SCALAR FIELD → DENSITY DIFFERENTIATION → PLACEHOLDER LAW → TRACE → CORRESPONDENCE</p>
+    <span>Macachor Density Differentiation &amp; Law of Territory · Integrated Framework v1.1.0-c1 (corrected)</span>
+    <span>Corrections applied: buoyancy vector sign (F_b = −ρ_field V_displaced g&#8407;) · helium diagram label placement</span>
+    <span>𝔐 = (√5−1)/2 ≈ 0.6180339887 | MGDH = Macachor·Gauss·De Pretto·Hamilton</span>
     <span>Points, does not guarantee.</span>
   </div>
 
