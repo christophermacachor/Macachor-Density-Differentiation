@@ -1,0 +1,46 @@
+{
+  "title": "Law of Density Differentiation: A Territory-Oriented Formulation of Density Disequilibrium, Redistribution, and Equilibrium",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "description": "The Law of Density Differentiation presents a territory-oriented theoretical formulation in which density differentials constitute conditions of disequilibrium and redistribution is the process through which a system evolves toward equilibrium, subject to its constraints and boundary conditions. The manuscript establishes formal, canonical, strong, and axiomatic formulations; examines helium balloons, dense objects in water, floating steel vessels, and submarine ballast control; and distinguishes established physical descriptions from the framework's proposed causal interpretation. The stronger claim that density differentiation is a fundamental causal principle remains open to independent empirical adjudication.",
+  "creators": [
+    {
+      "name": "Macachor, Christopher",
+      "orcid": "0009-0008-0100-2856",
+      "affiliation": "Macachor Scalar Research; Scalar Consciousness Research"
+    }
+  ],
+  "keywords": [
+    "Density differentiation",
+    "Density disequilibrium",
+    "Redistribution",
+    "Equilibrium",
+    "Scalar field",
+    "Hydrostatics",
+    "Buoyancy",
+    "System boundary",
+    "Composite systems",
+    "Physical correspondence",
+    "Macachor Scalar Research"
+  ],
+  "language": "eng",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.23964606",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24650441",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24590808",
+      "relation": "isRelatedTo",
+      "scheme": "doi"
+    }
+  ]
+}
