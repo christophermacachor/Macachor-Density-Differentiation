@@ -1,0 +1,58 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "Law of Density Differentiation: A Territory-Oriented Formulation of Density Disequilibrium, Redistribution, and Equilibrium",
+  "headline": "Law of Density Differentiation",
+  "author": {
+    "@type": "Person",
+    "name": "Christopher Macachor",
+    "identifier": "https://orcid.org/0009-0008-0100-2856",
+    "affiliation": [
+      {
+        "@type": "Organization",
+        "name": "Macachor Scalar Research"
+      },
+      {
+        "@type": "Organization",
+        "name": "Scalar Consciousness Research"
+      }
+    ]
+  },
+  "datePublished": "2026-11-30",
+  "version": "1.0.0",
+  "inLanguage": "en",
+  "description": "A territory-oriented theoretical formulation relating density differentiation, disequilibrium, redistribution, and equilibrium. The manuscript distinguishes established physical descriptions from the proposed causal interpretation, which remains open to independent empirical adjudication.",
+  "keywords": [
+    "Density differentiation",
+    "Density disequilibrium",
+    "Redistribution",
+    "Equilibrium",
+    "Hydrostatics",
+    "Buoyancy",
+    "System boundary",
+    "Composite systems",
+    "Physical correspondence"
+  ],
+  "isRelatedTo": [
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Macachor Scalar Field v3.0",
+      "identifier": "https://doi.org/10.5281/zenodo.23964606"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Macachor Density Differentiation hierarchy map",
+      "identifier": "https://doi.org/10.5281/zenodo.24650441"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Macachor Invariant Consensus Architecture v1.2.0",
+      "identifier": "https://doi.org/10.5281/zenodo.24590808"
+    }
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+  }
+}
